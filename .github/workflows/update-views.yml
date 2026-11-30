@@ -34,7 +34,7 @@ jobs:
       - name: 変更があればコミット
         if: env.CF_API_TOKEN != '' && env.CF_ACCOUNT_ID != ''
         run: |
-          git add _data/views.json anime anime.html sitemap.xml
+          git add _data/views.json anime anime.html sitemap.xml sitemap.txt
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "閲覧数を更新（$(TZ=Asia/Tokyo date +%Y-%m-%d)）"
