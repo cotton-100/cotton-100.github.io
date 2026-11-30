@@ -356,11 +356,18 @@ def validate(all_meta, paths):
 # サイトマップに載せる、記事以外のページ（記事は _anime から自動で追加。下書きは載せない）
 SITEMAP_PAGES = ["/", "/anime.html", "/quiz.html"]
 
-def render_sitemap(all_meta):
+def sitemap_urls(all_meta):
     live = [m for m in all_meta if m.get("status") != "draft"]
     newest = max((m["updated"] for m in live), default=None)
     urls = [(u, newest if u == "/anime.html" else None) for u in SITEMAP_PAGES]
-    urls += [(f"/anime/{m['slug']}.html", m["updated"]) for m in sorted(live, key=lambda m: m["slug"])]
+    return urls + [(f"/anime/{m['slug']}.html", m["updated"]) for m in sorted(live, key=lambda m: m["slug"])]
+
+def render_sitemap_txt(all_meta):
+    """テキスト形式のサイトマップ（1行1URL）。XML版と同じURLを載せる"""
+    return "".join(f"{SITE}{u}\n" for u, _ in sitemap_urls(all_meta))
+
+def render_sitemap(all_meta):
+    urls = sitemap_urls(all_meta)
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     lines += [f"  <url><loc>{SITE}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls]
@@ -377,6 +384,7 @@ def main():
         outputs = {ROOT / "anime" / f"{m['slug']}.html": render_article(m, all_meta) for m in all_meta}
         outputs[ROOT / "anime.html"] = render_library(all_meta)
         outputs[ROOT / "sitemap.xml"] = render_sitemap(all_meta)
+        outputs[ROOT / "sitemap.txt"] = render_sitemap_txt(all_meta)
         stale = [p for p, v in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != v]
         known = {p.name for p in outputs}
         orphans = [p for p in (ROOT / "anime").glob("*.html") if p.name not in known]
@@ -398,7 +406,8 @@ def main():
     (ROOT / "anime.html").write_text(render_library(all_meta), encoding="utf-8")
     print("anime.html")
     (ROOT / "sitemap.xml").write_text(render_sitemap(all_meta), encoding="utf-8")
-    print("sitemap.xml")
+    (ROOT / "sitemap.txt").write_text(render_sitemap_txt(all_meta), encoding="utf-8")
+    print("sitemap.xml / sitemap.txt")
     # 記事を削除・改名したときに残る、古い記事HTMLを片付ける（anime/ の .html は全部この処理で作ったもの）
     known = {f"{m['slug']}.html" for m in all_meta}
     for old in sorted((ROOT / "anime").glob("*.html")):
