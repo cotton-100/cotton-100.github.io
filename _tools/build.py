@@ -50,8 +50,12 @@ HEAD_COMMON = """<link rel="icon" href="/favicon.ico">
 <!-- Webフォントは描画を待たせない（先に端末の文字で表示し、読み込めたら切り替える） -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"></noscript>
-<link rel="stylesheet" href="/anime/library.css?v=20261126a">
+<!--LIBRARY_CSS-->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f93d402fb88e479886d8bf2eb23a222b"}'></script><!-- End Cloudflare Web Analytics -->"""
+# 記事・一覧のCSSは外部ファイルを読みに行かず、ページに直接埋め込む（読み込み1往復ぶん表示が早くなる。LCP対策）
+# 編集するのは anime/library.css。build.py を実行すると全ページに反映される
+HEAD_COMMON = HEAD_COMMON.replace("<!--LIBRARY_CSS-->",
+    "<style>" + (ROOT / "anime" / "library.css").read_text(encoding="utf-8").strip() + "</style>")
 
 def header(current):
     cur = ' aria-current="page"' if current == "library" else ""
