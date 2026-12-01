@@ -284,6 +284,8 @@
   .rank-table td.r{font-family:var(--num);font-weight:800;font-size:22px;width:4.5em;color:var(--navy)}
   .rank-table tr.top1 td{background:#fff7dc}
   .rank-table tr.top1 td.r{color:var(--red)}
+  .honorific{margin-top:8px;text-align:right;font-size:12px;color:var(--muted)}
+  .honorific.light{margin-top:20px;color:#fff;text-align:center}
   .rank-table td.pt{white-space:nowrap;text-align:right;font-family:var(--num);font-weight:700;font-size:20px}
 
   /* archive */
@@ -531,6 +533,7 @@
   <div class="wrap">
     <div class="sec-head"><h2 class="ribbon">歴代王者</h2><span class="en">HALL OF CHAMPIONS</span></div>
     <div class="champions" id="champions-area"></div>
+    <p class="honorific light">※敬称略</p>
   </div>
 </section>
 
@@ -662,7 +665,7 @@
   const resultTable = e => {
     const rows = top3(e).map(r =>
       `<tr class="${r.rank===1?'top1':''}"><td class="r">${r.rank}位</td><td>${esc(r.name)}</td><td class="pt">${Number(r.score).toLocaleString()} pt</td></tr>`).join("");
-    return `<table class="rank-table"><thead><tr><th>順位</th><th>名前</th><th style="text-align:right">得点</th></tr></thead><tbody>${rows}</tbody></table>`;
+    return `<table class="rank-table"><thead><tr><th>順位</th><th>名前</th><th style="text-align:right">得点</th></tr></thead><tbody>${rows}</tbody></table><p class="honorific">※敬称略</p>`;
   };
 
   let practiceFor = null;   // 練習問題を初期化した大会（月）
