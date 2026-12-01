@@ -855,13 +855,8 @@
       : `<div class="arc"><p class="empty-note">終了した大会はここに記録されていきます。</p></div>`;
 
     // 歴代王者（3位以内）
-    const podium = e => {
-      if (!(e.results && e.results.length)) return `<div class="n">${esc(e.champion)}</div>`;
-      return [1,2,3].map(rk => {
-        const names = e.results.filter(r => r.rank === rk).map(r => esc(r.name));
-        return names.length ? `<div class="pd pd${rk}"><span>${rk}位</span>${names.join("・")}</div>` : "";
-      }).join("");
-    };
+    // 歴代王者は優勝者（1位、同点なら複数）のみ
+    const podium = e => `<div class="n">${esc(e.champion)}</div>`;
     $("champions-area").innerHTML = past.filter(e => e.champion).reverse().map(e =>
       `<div class="champ"><div class="t">第${e.no}回 ${esc(title(e))}</div>${podium(e)}<div class="d">${shortDate(e)}</div></div>`
     ).join("") +
