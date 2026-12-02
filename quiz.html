@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>幕張ことは杯｜視聴者参加型クイズ大会（毎月開催）</title>
-<meta name="description" content="VTuber幕張ことは主催、YouTubeのコメントで誰でも参加できる視聴者参加型クイズ大会「幕張ことは杯」。毎月1回開催、全15問・4択、参加無料・事前登録不要・初見歓迎。第1回ガンダム王決定戦の結果も掲載中。">
+<title>幕張ことは杯 第2回 銀河英雄伝説王決定戦｜視聴者参加型クイズ大会</title>
+<meta name="description" content="VTuber幕張ことは主催、YouTubeのコメントで誰でも参加できる視聴者参加型クイズ大会「幕張ことは杯」。第2回は銀河英雄伝説王決定戦（2026年12月26日（土）21:00〜）。全15問・4択、参加無料・事前登録不要・初見歓迎。">
 <link rel="canonical" href="https://cotton-100.github.io/quiz.html">
 
 <!-- OGP（Xのカード表示用。告知を始める前に次回大会の内容へ手で書き換える） -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="幕張ことは公式サイト">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="幕張ことは杯｜視聴者参加型クイズ大会（毎月開催）">
-<meta property="og:description" content="YouTubeのコメントで誰でも参加できる、幕張ことは主催の視聴者参加型クイズ大会。毎月1回開催。第1回ガンダム王決定戦の結果を掲載中。">
+<meta property="og:title" content="幕張ことは杯 第2回 銀河英雄伝説王決定戦">
+<meta property="og:description" content="12/26（土）21:00〜 YouTubeのコメントで誰でも参加できる視聴者参加型・銀河英雄伝説クイズ大会。初代・銀河英雄伝説王の座を目指せ。">
 <meta property="og:url" content="https://cotton-100.github.io/quiz.html">
 <!-- 大会ごとに差し替え（1200×630） -->
-<meta property="og:image" content="https://cotton-100.github.io/ogp-quiz.png">
-<meta property="og:image:alt" content="幕張ことは杯 視聴者参加型クイズ大会 毎月開催">
+<meta property="og:image" content="https://cotton-100.github.io/ogp-quiz-02.png">
+<meta property="og:image:alt" content="幕張ことは杯 第2回 銀河英雄伝説王決定戦 12月26日（土）21時から 参加無料">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -92,6 +92,9 @@
   .hero h1{margin-top:4px;font-weight:900;font-size:clamp(44px,10vw,104px);line-height:1.05;letter-spacing:.02em;color:var(--navy)}
   .hero h1 small{display:table;font-size:clamp(14px,2.2vw,18px);font-weight:700;letter-spacing:.15em;color:#fff;background:var(--navy);padding:2px 12px;margin-bottom:12px;line-height:1.7}
   .hero h1 #hero-suffix{color:var(--red)}
+  /* 大会名は1行に収める（文字数 --chars に合わせて縮小） */
+  .hero h1 #hero-name{--chars:5;display:inline-block;white-space:nowrap;font-size:min(1em, calc((100vw - 40px) / var(--chars)))}
+  @media (min-width:960px){ .hero h1 #hero-name{font-size:min(1em, calc(min(100vw, 1000px) * .52 / var(--chars)))} }
   .hero h1.tbd #hero-suffix{font-size:.62em;display:inline-block;margin-top:.15em}
   .hero .catch{margin-top:14px;font-weight:900;font-size:clamp(17px,2.8vw,24px);letter-spacing:.1em}
   .hero .scope{margin-top:8px;display:inline-block;font-weight:700;font-size:15px;background:#fff;border-left:5px solid var(--red);padding:4px 14px}
@@ -383,10 +386,10 @@
   <div class="inner">
    <div class="hero-main">
     <p class="series"><span class="hex">杯</span>幕張ことは杯</p>
-    <span class="no" id="hero-no">TOURNAMENT No.01</span>
-    <h1><small>視聴者参加型クイズ大会</small><span id="hero-name">ガンダム王</span><br><span id="hero-suffix">決定戦</span></h1>
+    <span class="no" id="hero-no">TOURNAMENT No.02</span>
+    <h1><small>視聴者参加型クイズ大会</small><span id="hero-name" style="--chars:7.3">銀河英雄伝説王</span><br><span id="hero-suffix">決定戦</span></h1>
     <p class="catch">その知識で、頂点を奪え。</p>
-    <p class="scope" id="hero-scope">出題範囲：宇宙世紀・一年戦争のみ</p>
+    <p class="scope" id="hero-scope" hidden></p>
     <div class="badges">
       <span class="badge">参加無料</span>
       <span class="badge">事前登録不要</span>
@@ -398,7 +401,7 @@
    <div class="hero-side">
     <div class="countdown">
       <div class="label" id="cd-label">開幕まで</div>
-      <div class="date" id="cd-date">2026年11月28日（土）23:00〜24:00</div>
+      <div class="date" id="cd-date">2026年12月26日（土）21:00〜22:00</div>
       <div class="timer" id="cd-timer" aria-hidden="true">
         <div><b id="cd-d">00</b><span>DAYS</span></div>
         <div><b id="cd-h">00</b><span>HOURS</span></div>
@@ -439,8 +442,8 @@
     <div class="sec-head"><h2 class="ribbon">大会概要</h2><span class="en">ABOUT</span></div>
     <p class="lead center">YouTubeのライブ配信コメントで、誰でもその場で参加できるクイズ大会です。</p>
     <table class="overview">
-      <tr><th><span>大会名</span></th><td id="ov-name">幕張ことは杯 第1回 ガンダム王決定戦</td></tr>
-      <tr><th><span>開催日時</span></th><td id="ov-date">日程は近日発表</td></tr>
+      <tr><th><span>大会名</span></th><td id="ov-name">幕張ことは杯 第2回 銀河英雄伝説王決定戦</td></tr>
+      <tr><th><span>開催日時</span></th><td id="ov-date">2026年12月26日（土）21:00〜22:00</td></tr>
       <tr><th><span>配信場所</span></th><td id="ov-place">YouTube「<a href="https://www.youtube.com/@cotton-100" target="_blank" rel="noopener">幕張ことは / cotton-100</a>」ライブ配信</td></tr>
       <tr><th><span>出題範囲</span></th><td id="ov-scope">近日発表</td></tr>
       <tr><th><span>問題数</span></th><td>全15問・すべて4択（予定）</td></tr>
@@ -573,7 +576,7 @@
 <section class="final bg-grid">
   <div class="wrap center">
     <p class="final-lead">準備はできた？</p>
-    <p class="final-title" id="final-title">第1回 ガンダム王決定戦</p>
+    <p class="final-title" id="final-title">第2回 銀河英雄伝説王決定戦</p>
     <p class="final-date" id="final-date"></p>
     <div class="cta">
       <a class="btn btn-red js-stream" href="https://www.youtube.com/@cotton-100" target="_blank" rel="noopener">YouTubeチャンネルへ</a>
@@ -677,6 +680,7 @@
     // ヒーロー・概要
     $("hero-no").textContent = `TOURNAMENT No.${pad(current.no)}`;
     $("hero-name").textContent = current.tbd ? "次回大会" : current.name;
+    $("hero-name").style.setProperty("--chars", Math.max(5, [...$("hero-name").textContent].length + .3));
     document.querySelector(".hero h1").classList.toggle("tbd", !!current.tbd);
     $("hero-suffix").textContent = current.tbd ? "テーマ近日発表" : (current.suffix || "決定戦");
     $("ov-name").textContent = current.tbd ? `幕張ことは杯 第${current.no}回（テーマは近日発表）` : `幕張ことは杯 第${current.no}回 ${title(current)}`;
