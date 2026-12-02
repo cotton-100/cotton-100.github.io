@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>幕張ことは杯 第2回 銀河英雄伝説王決定戦｜視聴者参加型クイズ大会</title>
-<meta name="description" content="VTuber幕張ことは主催、YouTubeのコメントで誰でも参加できる視聴者参加型クイズ大会「幕張ことは杯」。第2回は銀河英雄伝説王決定戦（2026年12月26日（土）21:00〜）。全15問・4択、参加無料・事前登録不要・初見歓迎。">
+<meta name="description" content="VTuber幕張ことは主催、YouTubeのコメントで誰でも参加できる視聴者参加型クイズ大会「幕張ことは杯」。第2回は銀河英雄伝説王決定戦（2026年12月26日（土）21:00〜、出題範囲：Die Neue These 第1〜48話／原作1〜4巻相当）。全15問・4択、参加無料・事前登録不要・初見歓迎。">
 <link rel="canonical" href="https://cotton-100.github.io/quiz.html">
 
 <!-- OGP（Xのカード表示用。告知を始める前に次回大会の内容へ手で書き換える） -->
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="幕張ことは公式サイト">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="幕張ことは杯 第2回 銀河英雄伝説王決定戦">
-<meta property="og:description" content="12/26（土）21:00〜 YouTubeのコメントで誰でも参加できる視聴者参加型・銀河英雄伝説クイズ大会。初代・銀河英雄伝説王の座を目指せ。">
+<meta property="og:description" content="12/26（土）21:00〜 YouTubeのコメントで誰でも参加できる銀河英雄伝説クイズ大会。出題範囲はノイエ第1〜48話（原作1〜4巻相当）。原作派・石黒版派・ノイエ派、どなたも歓迎！">
 <meta property="og:url" content="https://cotton-100.github.io/quiz.html">
 <!-- 大会ごとに差し替え（1200×630） -->
 <meta property="og:image" content="https://cotton-100.github.io/ogp-quiz-02.png">
@@ -222,6 +222,8 @@
   .overview th{width:8.5em;white-space:nowrap}
   .overview th span{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:2px 12px;border-radius:4px}
   .overview td{font-weight:700}
+  .overview .scope-note{margin-top:8px;font-weight:500;font-size:14px;color:var(--muted);line-height:1.8}
+  .overview .scope-note p + p{margin-top:6px}
   .overview .place-link{display:inline-block;margin-top:6px;color:var(--red)}
   .overview .place-url{display:block;font-size:12px;font-weight:500;color:var(--muted);word-break:break-all}
   @media (max-width:520px){ .overview th,.overview td{display:block;width:100%} .overview th{border-bottom:none;padding-bottom:0} }
@@ -389,7 +391,7 @@
     <span class="no" id="hero-no">TOURNAMENT No.02</span>
     <h1><small>視聴者参加型クイズ大会</small><span id="hero-name" style="--chars:7.3">銀河英雄伝説王</span><br><span id="hero-suffix">決定戦</span></h1>
     <p class="catch">その知識で、頂点を奪え。</p>
-    <p class="scope" id="hero-scope" hidden></p>
+    <p class="scope" id="hero-scope">出題範囲：『銀河英雄伝説 Die Neue These』第1〜48話（「邂逅」〜「策謀」）</p>
     <div class="badges">
       <span class="badge">参加無料</span>
       <span class="badge">事前登録不要</span>
@@ -445,7 +447,7 @@
       <tr><th><span>大会名</span></th><td id="ov-name">幕張ことは杯 第2回 銀河英雄伝説王決定戦</td></tr>
       <tr><th><span>開催日時</span></th><td id="ov-date">2026年12月26日（土）21:00〜22:00</td></tr>
       <tr><th><span>配信場所</span></th><td id="ov-place">YouTube「<a href="https://www.youtube.com/@cotton-100" target="_blank" rel="noopener">幕張ことは / cotton-100</a>」ライブ配信</td></tr>
-      <tr><th><span>出題範囲</span></th><td id="ov-scope">近日発表</td></tr>
+      <tr><th><span>出題範囲</span></th><td id="ov-scope">『銀河英雄伝説 Die Neue These』第1〜48話（「邂逅」〜「策謀」）</td></tr>
       <tr><th><span>問題数</span></th><td>全15問・すべて4択（予定）</td></tr>
       <tr><th><span>参加資格</span></th><td>どなたでも。チャンネル登録・事前エントリー不要</td></tr>
       <tr><th><span>主催・司会</span></th><td>幕張ことは</td></tr>
@@ -684,7 +686,8 @@
     document.querySelector(".hero h1").classList.toggle("tbd", !!current.tbd);
     $("hero-suffix").textContent = current.tbd ? "テーマ近日発表" : (current.suffix || "決定戦");
     $("ov-name").textContent = current.tbd ? `幕張ことは杯 第${current.no}回（テーマは近日発表）` : `幕張ことは杯 第${current.no}回 ${title(current)}`;
-    $("ov-scope").textContent = current.scope || "近日発表";
+    $("ov-scope").innerHTML = esc(current.scope || "近日発表") +
+      (current.scopeNote ? `<div class="scope-note">${String(current.scopeNote).split("\n").map(t => `<p>${esc(t)}</p>`).join("")}</div>` : "");
     $("hero-scope").textContent = current.scope ? `出題範囲：${current.scope}` : "";
     $("hero-scope").hidden = !current.scope;
     const lead = document.querySelector("#about .lead");

@@ -8,7 +8,7 @@
      （11月の大会が終わると12月がトップになり、一覧の末尾に翌々年1月が出現）
    ・テーマは ROTATION の月ごとに毎年くり返します
    ・EVENTS["YYYY-MM"] に書いた内容が、その回だけ優先されます
-       日程が決まったら → startAt / endAt / streamUrl / scope
+       日程が決まったら → startAt / endAt / streamUrl / scope（詳しい説明は scopeNote）
        大会が終わったら → champion / participants / archiveUrl / results
        その回だけテーマを変える → name / memo
        テーマが決まっていない → ROTATION を { tbd:true } に（「テーマ未定」と表示）
@@ -106,7 +106,9 @@ const EVENTS = {
     startAt:"2026-12-26T21:00:00+09:00",
     endAt:  "2026-12-26T22:00:00+09:00",
     streamUrl:null,      // YouTube予約枠URLができたら入れる
-    scope:null,          // 出題範囲（例："原作小説・本伝"）
+    // 出題範囲：scope はページ上部と大会概要に出る短い表記、scopeNote は大会概要に出る詳しい説明（改行で段落）
+    scope:"『銀河英雄伝説 Die Neue These』第1〜48話（「邂逅」〜「策謀」）",
+    scopeNote:"原作小説では第1〜4巻「策謀篇」まで、石黒版アニメでは本伝第1〜44話「フェザーン占領」までに相当する範囲が目安です。\n原作派・石黒版派・ノイエ派、どなたも歓迎！ 各作品に共通する人物や出来事を中心に、全15問を出題します。声優や映像化による細かな違いを問う問題は出題しません。\n※問題・解説ともに上記範囲内の内容を扱います。その先の展開や外伝のネタバレは含みません。",
     practiceRanks:[
       { min:1.0, title:"元帥級！" },
       { min:0.7, title:"提督級" },
