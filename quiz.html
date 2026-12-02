@@ -678,6 +678,8 @@
     const { season, current, live, past } = st;
     const [cy, cm] = current.month.split("-").map(Number);
     const streamHref = current.streamUrl || CHANNEL;
+    // Xはリンク先のカード画像をキャッシュするため、シェア用URLは大会ごとに変える（?no=回数）
+    const SHARE = `${SITE}?no=${current.no}`;
 
     // ヒーロー・概要
     $("hero-no").textContent = `TOURNAMENT No.${pad(current.no)}`;
@@ -774,7 +776,7 @@
           (done ? `結果：${pool.length}問中${score}問正解【${rank.title}】\n` : `途中結果：${played}問中${score}問正解\n`) +
           (when ? `本番は ${when} あなたは何問わかる？` : `本番であなたは何問わかる？`);
         const tag = current.tbd ? "幕張ことは杯" : `幕張ことは杯,${current.name.replace(/王$/,"")}クイズ`;
-        const share = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SITE)}&hashtags=${encodeURIComponent(tag)}`;
+        const share = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SHARE)}&hashtags=${encodeURIComponent(tag)}`;
         $("pq-label").textContent = "練習問題の結果";
         $("pq-text").textContent = "";
         $("pq-choices").innerHTML = "";
@@ -785,7 +787,7 @@
             `<a class="btn btn-navy" href="${esc(share)}" target="_blank" rel="noopener">𝕏 結果をポストする</a>` +
             `<button type="button" class="pq-next" id="pq-retry">もう一度挑戦する</button>` +
           `</div>` +
-          `<div class="pq-preview"><span>ポストの内容</span>${esc(text).replace(/\n/g,"<br>")}<br>${esc(SITE)}<br>#幕張ことは杯 #${esc(current.name.replace(/王$/,""))}クイズ</div>` +
+          `<div class="pq-preview"><span>ポストの内容</span>${esc(text).replace(/\n/g,"<br>")}<br>${esc(SHARE)}<br>#幕張ことは杯 #${esc(current.name.replace(/王$/,""))}クイズ</div>` +
           `<div class="next">${current.startAt ? `本番は ${esc(dateLabel(current))}。` : ""}<a href="#join">参加方法を見る</a></div>`;
         $("pq-retry").onclick = () => { reset(); show(); $("practice").scrollIntoView({block:"nearest", behavior:"smooth"}); };
       };
@@ -830,7 +832,7 @@
     // X 参戦表明ボタン
     const xText = current.tbd ? `毎月開催の視聴者参加型クイズ大会「幕張ことは杯」、次回 第${current.no}回のテーマ発表を待機中！` : `幕張ことは杯 第${current.no}回「${title(current)}」に挑戦します！`;
     const xTag = current.tbd ? "幕張ことは杯" : `幕張ことは杯,${current.name.replace(/王$/,"")}クイズ`;
-    const xHref = `https://x.com/intent/post?text=${encodeURIComponent(xText)}&url=${encodeURIComponent(SITE)}&hashtags=${encodeURIComponent(xTag)}`;
+    const xHref = `https://x.com/intent/post?text=${encodeURIComponent(xText)}&url=${encodeURIComponent(SHARE)}&hashtags=${encodeURIComponent(xTag)}`;
     document.querySelectorAll(".js-x").forEach(a => { a.href = xHref; a.textContent = current.tbd ? "Xでシェアする" : "Xで参戦表明する"; });
 
     // 前回大会の結果（実際に開催した大会のみ）
