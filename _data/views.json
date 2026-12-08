@@ -1,7 +1,7 @@
 {
- "through": "2026-12-06",
+ "through": "2026-12-07",
  "pages": {
-  "/anime/a-kite": 64,
+  "/anime/a-kite": 70,
   "/anime/all-you-need-is-kill": 1,
   "/anime/angelic-layer": 16,
   "/anime/asahina-mikuru-no-bouken": 10,
@@ -10,7 +10,7 @@
   "/anime/fate-strange-fake": 19,
   "/anime/full-metal-panic": 1,
   "/anime/g-gundam": 10,
-  "/anime/girls-und-panzer": 6,
+  "/anime/girls-und-panzer": 9,
   "/anime/grisaia": 24,
   "/anime/hathaway-circe": 8,
   "/anime/highschool-dxd": 33,
@@ -21,15 +21,15 @@
   "/anime/mahoyo": 24,
   "/anime/milky-subway": 19,
   "/anime/mushoku-tensei": 37,
-  "/anime/nippon-sangoku": 14,
+  "/anime/nippon-sangoku": 15,
   "/anime/onegai-teacher": 18,
   "/anime/ore-monogatari": 12,
   "/anime/oshi-no-ko": 1,
   "/anime/rayearth": 47,
   "/anime/seikai-and-key": 5,
   "/anime/tensura": 10,
-  "/anime/top-wo-nerae": 5,
-  "/anime/turn-a-gundam": 4,
+  "/anime/top-wo-nerae": 7,
+  "/anime/turn-a-gundam": 5,
   "/anime/walpurgis-no-kaiten": 5
  }
 }
