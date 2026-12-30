@@ -1337,16 +1337,6 @@
     overflow: hidden;
   }
 
-  .link-card::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 6px;
-    background: var(--brand, var(--pink));
-  }
-
   .link-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 36px rgba(185, 70, 111, 0.25);
@@ -1885,10 +1875,7 @@
     background: #fff;
     border-radius: 14px;
     box-shadow: 0 10px 28px rgba(27, 33, 80, 0.12);
-    border-top: 5px solid var(--pink);
   }
-  .stat:nth-child(2) { border-top-color: var(--royal); }
-  .stat:nth-child(3) { border-top-color: var(--gold); }
   .stat + .stat::before { display: none; }
   .stat-num { font-size: 36px; }
   .stat-num .unit { font-size: 16px; }
@@ -1922,7 +1909,7 @@
   .event-notice a {
     display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 22px;
     padding: 18px 26px; text-decoration: none; color: var(--navy);
-    background: #fff; border: 1px solid rgba(226, 177, 67, 0.6); border-left: 6px solid var(--gold);
+    background: #fff; border: 1px solid rgba(226, 177, 67, 0.6);
     box-shadow: 0 10px 26px rgba(27, 33, 80, 0.10); transition: transform 0.3s ease;
   }
   .event-notice a:hover { transform: translateY(-2px); }
@@ -1939,8 +1926,8 @@
 
   /* ---------- はじめての方へ（最初の一歩） ---------- */
   .first-steps { position: relative; z-index: 3; max-width: 980px; margin: 18px auto 28px; padding: 0 22px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: stretch; }
-  .first-steps .fs-label { align-self: center; font-family: var(--mincho); font-weight: 800; font-size: 15px; letter-spacing: 0.12em; color: var(--navy); writing-mode: vertical-rl; padding: 4px 0; border-right: 2px solid var(--pink); padding-right: 8px; }
-  .first-steps a { display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--pink); padding: 14px 18px; text-decoration: none; color: var(--ink); transition: transform .2s, box-shadow .2s; }
+  .first-steps .fs-label { align-self: center; font-family: var(--mincho); font-weight: 800; font-size: 15px; letter-spacing: 0.12em; color: var(--navy); writing-mode: vertical-rl; padding: 4px 0; }
+  .first-steps a { display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--line); padding: 14px 18px; text-decoration: none; color: var(--ink); transition: transform .2s, box-shadow .2s; }
   .first-steps a:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(27, 33, 80, 0.12); }
   .first-steps .fs-k { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--pink-deep); }
   .first-steps .fs-t { font-family: var(--mincho); font-weight: 800; font-size: 16.5px; line-height: 1.55; color: var(--navy); }
@@ -1948,7 +1935,7 @@
   .first-steps .fs-s::after { content: " ›"; color: var(--pink-deep); font-weight: 700; }
   /* お問い合わせへの入口（はじめての方への下） */
   .contact-line-wrap { position: relative; z-index: 3; max-width: 980px; margin: -14px auto 28px; padding: 0 22px; }
-  .contact-line { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--navy); color: #fff; text-decoration: none; padding: 12px 18px; border-left: 3px solid var(--gold); transition: transform .2s, box-shadow .2s; }
+  .contact-line { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--navy); color: #fff; text-decoration: none; padding: 12px 18px; transition: transform .2s, box-shadow .2s; }
   .contact-line:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(27, 33, 80, 0.18); }
   .contact-line .cl-k { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold-soft); }
   .contact-line .cl-t { flex: 1; font-family: var(--mincho); font-weight: 800; font-size: 15px; letter-spacing: 0.06em; }
@@ -1956,11 +1943,11 @@
   @media (max-width: 720px) {
     .first-steps { grid-template-columns: 1fr; }
     .contact-line { flex-direction: column; align-items: flex-start; gap: 2px; }
-    .first-steps .fs-label { writing-mode: horizontal-tb; border-right: 0; border-left: 3px solid var(--pink); padding: 0 0 0 10px; justify-self: start; }
+    .first-steps .fs-label { writing-mode: horizontal-tb; padding: 0; justify-self: start; }
   }
 
   /* ---------- 依頼できる企画の例 ---------- */
-  .inquiry-examples { text-align: left; max-width: 520px; margin: 0 auto 30px; padding: 18px 22px; background: var(--cream); border-left: 3px solid var(--gold); }
+  .inquiry-examples { text-align: left; max-width: 520px; margin: 0 auto 30px; padding: 18px 22px; background: var(--cream); }
   .inquiry-examples h3 { font-family: var(--mincho); font-size: 15px; font-weight: 800; color: var(--navy); letter-spacing: 0.1em; margin-bottom: 8px; }
   .inquiry-examples ul { list-style: none; margin: 0; padding: 0; }
   .inquiry-examples li { position: relative; padding-left: 1.1em; font-size: 13.5px; line-height: 1.85; color: var(--ink); }
