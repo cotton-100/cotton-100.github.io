@@ -97,7 +97,7 @@
   @media (min-width:960px){ .hero h1 #hero-name{font-size:min(1em, calc(min(100vw, 1000px) * .52 / var(--chars)))} }
   .hero h1.tbd #hero-suffix{font-size:.62em;display:inline-block;margin-top:.15em}
   .hero .catch{margin-top:14px;font-weight:900;font-size:clamp(17px,2.8vw,24px);letter-spacing:.1em}
-  .hero .scope{margin-top:8px;display:inline-block;font-weight:700;font-size:15px;background:#fff;border-left:5px solid var(--red);padding:4px 14px}
+  .hero .scope{margin-top:8px;display:inline-block;font-weight:700;font-size:15px;background:#fff;padding:4px 14px}
   .hero .scope[hidden]{display:none}
   .hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
   @media (min-width:960px){
@@ -327,7 +327,7 @@
   .season-year::after{content:"";flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
   .season-year:first-child{margin-top:0}
   .season{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-  .season li{list-style:none;position:relative;background:#fff;border-radius:12px;padding:16px 16px 14px;box-shadow:0 0 0 2px #dde4f2;border-top:6px solid var(--sky)}
+  .season li{list-style:none;position:relative;background:#fff;border-radius:12px;padding:16px 16px 14px;box-shadow:0 0 0 2px #dde4f2}
   .season .m{font-family:var(--num);font-weight:800;font-size:34px;line-height:1;color:var(--navy)}
   .season .m small{font-family:var(--sans);font-size:13px;font-weight:700;margin-left:2px}
   .season .no{font-family:var(--num);font-weight:700;font-size:14px;color:var(--sky-d);margin-left:8px;letter-spacing:.05em}
@@ -335,12 +335,11 @@
   .season .memo{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.6}
   .season .tag{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--mist);color:var(--muted)}
   .season li.tbd .title{color:var(--muted);font-weight:700}
-  .season li.special{border-top-color:var(--gold)}
   .season li.special .title::before{content:"★ ";color:var(--gold)}
-  .season li.next{border-top-color:var(--red);box-shadow:0 0 0 3px var(--red)}
+  .season li.next{box-shadow:0 0 0 3px var(--red)}
   .season li.next .tag{background:var(--red);color:#fff}
   .season li.live .tag{animation:blink 1.2s infinite}
-  .season li.done{opacity:.75;border-top-color:var(--line)}
+  .season li.done{opacity:.75}
   .season li.done .tag{background:#fff3cf;color:#8a6500}
 
   .callout{margin-top:36px;background:var(--navy);color:#fff;border-radius:16px;padding:32px 20px;text-align:center}
